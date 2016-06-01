@@ -57,9 +57,8 @@ Naast de standaardstijl is eveneens een highlight stijl geconfigureerd (de laats
 ![plaatje3](https://cloud.githubusercontent.com/assets/9080474/15708434/d220667a-27fe-11e6-9ebd-64f752a7ea55.png)
 
 
-Bijlage 1: SLD tbv Aantasting
+## Bijlage 1: SLD tbv Aantasting
 
-<?xml version="1.0" encoding="ISO-8859-1"?>
 <StyledLayerDescriptor version="1.0.0"
     xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd"
     xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"
@@ -181,8 +180,8 @@ Bijlage 1: SLD tbv Aantasting
     </NamedLayer>
 </StyledLayerDescriptor>
 
-Bijlage 2: SLD tbv compensatie
-<?xml version="1.0" encoding="ISO-8859-1"?>
+## Bijlage 2: SLD tbv compensatie
+
 <StyledLayerDescriptor version="1.0.0"
     xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd"
     xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"
