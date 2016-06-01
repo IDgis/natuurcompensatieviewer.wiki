@@ -18,3 +18,39 @@ Vink bij Filter de twee lagen aan om de FeatureInfo te activeren. Selecteer de j
 In de tab Layout kan worden aangegeven waar en hoe groot het resultaatwindow wordt weergegeven.  In het onderstaande voorbeeld wordt de grootte met een percentage bepaald, zodat het window kleiner is op een kleiner scherm.
 
 ![plaatje2](https://cloud.githubusercontent.com/assets/9080474/15708330/5d926984-27fe-11e6-9653-5d8b70447c90.png)
+
+## 3 Inrichten van servicelagen in Geoserver
+### 3.1 Inleiding
+Naast de flamingo component vormen de servicealagen in Geoserver een essentiëel onderdeel van de natuurcompensatie viewer. De twee lagen, aantastings- en compensatiegebieden, dienen op de juiste manier, met de juiste stijl geconfigureerd te zijn.  Let er wel op dat er in flamingo fouten kunnen optreden wanneer er “fouten” in de services ontstaan nadat de services zijn gewijzigd. Flamingo verwacht o.a. dat alle stijlen bij WMS lagen een Title hebben. Ook treedt er een probleem op wanneer er FeatureTypes bestaan met spaties in de naam (mag in Geoserver, maar is niet conform de standaard).
+
+
+### 3.2 Kaartlagen en featuretypes:
+In GeoServer dienen de volgende WMS lagen en WFS featuretypes te worden geconfigureerd:
+– aantastingsgebieden
+– compensatiegebieden
+
+Ten behoeve van de natuurcompensatie viewer zijn er aan bovenstaande lagen applicatie specifieke styles (sld's) gekoppeld (zie bijlages). In deze sld's wordt gebruik gemaakt GeoServer functionaliteit om variabelen te vullen vanuit het GetMap request met zgn env parameters. De env parameters id_aantast resp. id_compens dragen er zorg voor dat de aantastings- of compensatielaag wordt gefilterd en de aantastings/compensatie gebieden met een highlight worden weergegeven nadat een bijbehorende compensatie/aantastingsgebied is aangeklikt. Hieronder wordt een stukje van een sld getoond waarin een env parameter wordt gebruikt om de waarde voor id_aantast te vullen:
+
+`                        <PropertyIsEqualTo>`
+                            `<PropertyName>id_aantast</PropertyName>`
+                            `<ogc:Function name="env">`
+                                `<ogc:Literal>id_aantast</ogc:Literal>`
+                                `<Literal>0</Literal>`
+                            `</ogc:Function>`
+                        `</PropertyIsEqualTo>`
+
+
+Naast deze gebruikers variabelen om te filteren cq highlighten wordt er gebruik gemaakt van een speciale geoserver variabele, wms_scale_denominator. Deze variabele wordt gevuld met de huidige zoomschaal. Deze schaal wordt gebruikt om de gebieden afhankelijk van de huidige zoomschaal op een bepaald manier weer te geven (zie ook 3.3).
+
+`		            <PropertyIsGreaterThan>`
+                                `<ogc:Function name="env">`
+                                    `<ogc:Literal>wms_scale_denominator</ogc:Literal>`
+                                `</ogc:Function>`
+                                `<Literal>100000</Literal>`
+                            `</PropertyIsGreaterThan>`
+
+Hoe dit werkt wordt uitgelegd in: http://docs.geoserver.org/2.8.x/en/user/styling/sld-extensions/substitution.html
+
+### 3.3 Kaartsymbologie-styling:
+Kleine compensatie- en aantastingsvlakken zijn op op kleinere schaal (schaal Flevoland) moeilijk zichtbaar. Door deze vlakken op een kleinere schaal (bijv. > 50.000) als een punt weer te geven blijft de locatie van deze vlakken in beeld. Naast de schaal is ook de oppervlakte van de vlakken van belang bij het al dan niet weergeven van een vlak als punt. In de bijlagen 1 en 2 zijn voorbeeld sld's weergegeven waar de wijze van weergeven van de gebieden afhankelijk is van de zoomschaal en de oppervlakte.
+Naast de standaardstijl is eveneens een highlight stijl geconfigureerd (de laatste rule in de sld's).  Als het filter bij deze rule leidt tot het selecteren van gebiden dan worden deze gebieden bovenop getekend met de geconfigureerde highlight style.
