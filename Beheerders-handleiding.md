@@ -16,3 +16,5 @@ Wanneer er in de flamingo applicatie FeatureInfo lagen geconfigureerd zijn, vers
 Vink bij Filter de twee lagen aan om de FeatureInfo te activeren. Selecteer de juiste lagen en vul de namen van de attribuut kolommen in (zie afbeelding).
 
 In de tab Layout kan worden aangegeven waar en hoe groot het resultaatwindow wordt weergegeven.  In het onderstaande voorbeeld wordt de grootte met een percentage bepaald, zodat het window kleiner is op een kleiner scherm.
+
+![plaatje2](https://cloud.githubusercontent.com/assets/9080474/15708330/5d926984-27fe-11e6-9653-5d8b70447c90.png)
