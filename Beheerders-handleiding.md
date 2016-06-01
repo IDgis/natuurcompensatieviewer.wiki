@@ -3,8 +3,7 @@ Voor de koppeling tussen aantastings- en compensatiegebieden in de natuurcompens
 
 ## 2 Flamingo configuratie voor natuurcompensatieviewer
 ### 2.1 Algemeen
-Open de beheerpagina van de viewer http://flamingo.idgis.eu/viewer-admin. Login als admin  met wachtwoord flevo4natuurcompensatie. 
- 
+Open de beheerpagina van de viewer. 
 Voeg de aantastings- en compensatielagen toe aan het gegevensregister van de flamingo instantie (als lagen met attribuutbron). Maak een applicatie met de aantastings- en compensatielagen in de boomstructuur met kaart. Configureer de te tonen featureinfo bij de natuurcompensatielagen. De LayerLinkInfo component voegt automatisch een zoomlink toe aan het feature info resultaat. 
 
 ### 2.2 LayerLinkInfo component
