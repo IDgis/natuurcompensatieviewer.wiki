@@ -8,4 +8,5 @@ Voeg de aantastings- en compensatielagen toe aan het gegevensregister van de fla
 
 ### 2.2 LayerLinkInfo component
 Sleep in de Layout manager van de Flamingo admin applicatie het LayerLinkInfo Component in het onderdeel “Map”. Druk op de edit knop van de LayerInfo Component om het configuratie scherm te openen.
+
 ![plaatje1](https://cloud.githubusercontent.com/assets/9080474/15708277/0d96071a-27fe-11e6-90d9-a7b420f4dede.png)
