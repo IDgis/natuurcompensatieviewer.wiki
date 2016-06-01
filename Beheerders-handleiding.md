@@ -185,7 +185,7 @@ Naast de standaardstijl is eveneens een highlight stijl geconfigureerd (de laats
 
 
 ## Bijlage 2: SLD tbv compensatie
-<StyledLayerDescriptor version="1.0.0"
+    <StyledLayerDescriptor version="1.0.0"
     xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd"
     xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"
     xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -303,5 +303,5 @@ Naast de standaardstijl is eveneens een highlight stijl geconfigureerd (de laats
             </FeatureTypeStyle> 
         </UserStyle>
     </NamedLayer>
-</StyledLayerDescriptor>
+    </StyledLayerDescriptor>
 
