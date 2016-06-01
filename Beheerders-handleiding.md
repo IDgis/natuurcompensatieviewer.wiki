@@ -182,4 +182,124 @@ Naast de standaardstijl is eveneens een highlight stijl geconfigureerd (de laats
 
 ## Bijlage 2: SLD tbv compensatie
 
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<StyledLayerDescriptor version="1.0.0"
+    xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd"
+    xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"
+    xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <NamedLayer>
+        <Name>compensatie</Name>
+        <UserStyle>
+            <FeatureTypeStyle>           
+                <Rule>
+                    <Filter xmlns="http://www.opengis.net/ogc">
+                        <And>
+                            <PropertyIsGreaterThan>
+                                <ogc:Function name="area">
+                                    <PropertyName>wkb_geometry</PropertyName>
+                                </ogc:Function>
+                                <Literal>80000</Literal>
+                            </PropertyIsGreaterThan>
+                            <PropertyIsGreaterThan>
+                                <ogc:Function name="env">
+                                    <ogc:Literal>wms_scale_denominator</ogc:Literal>
+                                </ogc:Function>
+                                <Literal>100000</Literal>
+                            </PropertyIsGreaterThan>
+                        </And>
+                    </Filter> 
+                    <PolygonSymbolizer>
+                        <Fill>
+                            <CssParameter name="fill">#CFF3BB
+                            </CssParameter>
+                        </Fill>
+                        <Stroke>
+                            <CssParameter name="stroke">#70F32C</CssParameter>
+                            <CssParameter name="stroke-width">0.5</CssParameter>
+                        </Stroke>
+                    </PolygonSymbolizer> 
+                </Rule>
+                <Rule>
+                    <Filter xmlns="http://www.opengis.net/ogc">
+                        <And>
+                            <PropertyIsLessThan>
+                                <ogc:Function name="area">
+                                    <PropertyName>wkb_geometry</PropertyName>
+                                </ogc:Function>
+                                <Literal>80000</Literal>
+                            </PropertyIsLessThan>
+                            <PropertyIsGreaterThan>
+                                <ogc:Function name="env">
+                                    <ogc:Literal>wms_scale_denominator</ogc:Literal>
+                                </ogc:Function>
+                                <Literal>100000</Literal>
+                            </PropertyIsGreaterThan>
+                        </And>
+                    </Filter> 
+                    <PointSymbolizer>
+                        <Geometry>
+                            <ogc:Function name="centroid">
+                                <ogc:PropertyName>wkb_geometry</ogc:PropertyName>
+                            </ogc:Function>
+                        </Geometry>
+                        <Graphic>
+                            <Mark>
+                                <WellKnownName>circle</WellKnownName>
+                                <Fill>
+                                    <CssParameter name="fill">#CFF3BB</CssParameter>
+                                </Fill>
+                                <Stroke>
+                                    <CssParameter name="stroke">#70F32C</CssParameter>
+                                    <CssParameter name="stroke-width">1</CssParameter>
+                                </Stroke>
+                            </Mark>
+                            <Size>6</Size>
+                        </Graphic>
+                    </PointSymbolizer>
+                </Rule>
+                <Rule>
+                    <Filter xmlns="http://www.opengis.net/ogc">
+                        <PropertyIsLessThan>
+                            <ogc:Function name="env">
+                                <ogc:Literal>wms_scale_denominator</ogc:Literal>
+                            </ogc:Function>
+                            <Literal>100000</Literal>
+                        </PropertyIsLessThan>
+                    </Filter> 
+                    <PolygonSymbolizer>
+                        <Fill>
+                            <CssParameter name="fill">#CFF3BB
+                            </CssParameter>
+                        </Fill>
+                        <Stroke>
+                            <CssParameter name="stroke">#70F32C</CssParameter>
+                            <CssParameter name="stroke-width">0.5</CssParameter>
+                        </Stroke>
+                    </PolygonSymbolizer>  
+                </Rule>
+                <Rule>
+                    <Filter xmlns="http://www.opengis.net/ogc">
+                        <PropertyIsEqualTo>
+                            <PropertyName>id_compens</PropertyName>
+                            <ogc:Function name="env">
+                                <ogc:Literal>id_compens</ogc:Literal>
+                                <Literal>0</Literal>
+                            </ogc:Function>
+                        </PropertyIsEqualTo>
+                    </Filter> 
+                    <PolygonSymbolizer>
+                        <Fill>
+                            <CssParameter name="fill">#CFF3BB
+                            </CssParameter>
+                        </Fill>
+                        <Stroke>
+                            <CssParameter name="stroke">#00FFFF</CssParameter>
+                            <CssParameter name="stroke-width">4</CssParameter>
+                        </Stroke>
+                    </PolygonSymbolizer> 
+                </Rule>
+            </FeatureTypeStyle> 
+        </UserStyle>
+    </NamedLayer>
+</StyledLayerDescriptor>
 
