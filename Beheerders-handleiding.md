@@ -10,3 +10,9 @@ Voeg de aantastings- en compensatielagen toe aan het gegevensregister van de fla
 Sleep in de Layout manager van de Flamingo admin applicatie het LayerLinkInfo Component in het onderdeel “Map”. Druk op de edit knop van de LayerInfo Component om het configuratie scherm te openen.
 
 ![plaatje1](https://cloud.githubusercontent.com/assets/9080474/15708277/0d96071a-27fe-11e6-90d9-a7b420f4dede.png)
+
+Wanneer er in de flamingo applicatie FeatureInfo lagen geconfigureerd zijn, verschijnen deze onderin het scherm bij “Filter”. Bovendien komen deze lagen terug in de keuzelijsten voor lagen van de LayerLinkInfo Component. In de configuratie kunnen twee FeatureInfo lagen worden geconfigureerd met bijbehorende Highlight laag. De FeatureInfo lagen zijn in de natuurcompensatie viewer lagen die over en weer naar elkaar verwijzen, dit is echter niet noodzakelijk. Bij een FeatureInfo laag moet een attribuut kolom worden geconfigureerd waarvan de waardes gebruikt worden voor het opbouwen van een filter voor de Highlightlaag. Bij de Highlightlaag moet de attribuutkolom worden aangegeven waarop gefilterd wordt. Deze moet overeen komen met het attribuut dat in de sld van de highlight laag wordt gebruikt om de highlightstijl te activeren.
+
+Vink bij Filter de twee lagen aan om de FeatureInfo te activeren. Selecteer de juiste lagen en vul de namen van de attribuut kolommen in (zie afbeelding).
+
+In de tab Layout kan worden aangegeven waar en hoe groot het resultaatwindow wordt weergegeven.  In het onderstaande voorbeeld wordt de grootte met een percentage bepaald, zodat het window kleiner is op een kleiner scherm.
